@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MB CAFE</title>
+
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top">
+  
+    <div class="brand">
+      <img src="logoweb1.png" alt="MB Cafe Logo" style="width:40px";>
+      MB CAFE</div>
+    <div class="top-controls">
+      <button id="dark-toggle" class="btn" title="Toggle dark mode">Dark</button>
+      <button id="cart-open" class="btn">Cart <span id="cart-count" class="badge">0</span></button>
+      <button id="orders-open" class="btn">Orders</button>
+      <button id="auth-open" class="btn">Login / Signup</button>
+    </div>
+  </div>
+
+  
+  <div class="container">
+
+    
+    <div class="controls">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="rgba(0,0,0,0.4)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="rgba(0,0,0,0.4)" stroke-width="1.6"/></svg>
+        <input id="search-box" placeholder="Search recipes or ingredients..." />
+        <button id="clear-search" class="small" style="display:none">Clear</button>
+      </div>
+
+      <div class="categories" id="categories">
+        <button data-cat="All" class="cat-btn active">All</button>
+        <button data-cat="Breakfast" class="cat-btn">Breakfast</button>
+        <button data-cat="Lunch" class="cat-btn">Lunch</button>
+        <button data-cat="Dinner" class="cat-btn">Dinner</button>
+        <button data-cat="Dessert" class="cat-btn">Dessert</button>
+      </div>
+    </div>
+
+    
+    <div id="main-view" class="fade-in">
+      <div class="recipe-grid" id="recipe-grid"></div>
+    </div>
+
+    
+    <div id="cart-view" class="hidden fade-in">
+      <div class="section-title">Cart</div>
+      <div class="cart-list" id="cart-list"></div>
+
+      <div style="margin-top:12px; display:flex; gap:8px; align-items:center; justify-content:flex-end">
+        <div class="tiny">Total: <strong id="cart-total">₹0</strong></div>
+        <button id="checkout-btn" class="buy">Place Order</button>
+        <button id="back-to-main" class="small">Back</button>
+      </div>
+    </div>
+
+    
+    <div id="order-view" class="hidden fade-in">
+      <div class="section-title">Place Order</div>
+      <form id="order-form" style="display:grid; gap:8px; max-width:520px">
+        <label><small class="tiny">Name</small><input id="order-name" type="text" required /></label>
+        <label><small class="tiny">Phone</small><input id="order-phone" type="tel" required /></label>
+        <label><small class="tiny">Address</small><textarea id="order-address" rows="3" required></textarea></label>
+        <label>
+          <small class="tiny">Delivery time</small>
+          <select id="order-time">
+            <option>ASAP (30-45 mins)</option>
+            <option>In 1 hour</option>
+            <option>Schedule: Tomorrow morning</option>
+          </select>
+        </label>
+
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" id="order-back" class="small">Back to Cart</button>
+          <button type="submit" class="buy">Confirm Order</button>
+        </div>
+      </form>
+    </div>
+
+    
+    <div id="orders-view" class="hidden fade-in">
+      <div class="section-title">Your Orders</div>
+      <div id="orders-list" style="display:flex; flex-direction:column; gap:10px"></div>
+      <div style="margin-top:12px"><button id="orders-back" class="small">Back</button></div>
+    </div>
+
+  </div>
+
+  
+  <div id="details-modal-back" class="modal-backdrop">
+    <div class="modal" id="details-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
+        <h3 id="details-title">Title</h3>
+        <div><button id="details-close" class="small">Close</button></div>
+      </div>
+      <img id="details-img" style="width:100%; height:220px; object-fit:cover; border-radius:8px; margin:10px 0" />
+      <div><strong>Ingredients</strong>
+        <p id="details-ingredients" class="muted"></p>
+      </div>
+      <div style="margin-top:8px">
+        <strong>Steps</strong>
+        <ol id="details-steps" style="margin-left:18px"></ol>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end">
+        <button id="details-fav" class="fav small">Favorite</button>
+        <button id="details-add" class="buy small">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="auth-modal-back" class="modal-backdrop">
+    <div class="modal" id="auth-modal">
+      <div style="display:flex; gap:8px; align-items:center; justify-content:space-between">
+        <h3 id="auth-title">Login</h3>
+        <button id="auth-close" class="small">X</button>
+      </div>
+
+      <div id="auth-box" style="margin-top:8px; display:grid; gap:8px">
+        
+        <form id="login-form">
+          <input id="login-email" type="email" placeholder="Email" required />
+          <input id="login-pass" type="password" placeholder="Password" required />
+          <div style="display:flex; gap:8px; justify-content:flex-end">
+            <button type="button" id="to-signup" class="small">Signup</button>
+            <button type="submit" class="btn">Login</button>
+          </div>
+        </form>
+
+        
+        <form id="signup-form" class="hidden">
+          <input id="signup-name" type="text" placeholder="Your name" required />
+          <input id="signup-email" type="email" placeholder="Email" required />
+          <input id="signup-pass" type="password" placeholder="Password" required />
+          <div style="display:flex; gap:8px; justify-content:flex-end">
+            <button type="button" id="to-login" class="small">Login</button>
+            <button type="submit" class="btn">Signup</button>
+          </div>
+        </form>
+      </div>
+
+      <div style="margin-top:10px" class="tiny">Note: This demo stores credentials locally (not secure). Use test values only.</div>
+    </div>
+  </div>
+
+ 
+  <div id="toast" class="toast">Order placed!</div>
+
+  
+  <script src="script.js" defer></script>
+</body>
+</html>
